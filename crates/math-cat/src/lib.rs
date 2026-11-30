@@ -32,8 +32,11 @@ extern crate alloc;
 use alloc::vec::Vec;
 
 /// The law harnesses (ADR-0026 `property-test` tier): instance tests
-/// call these to register their laws. Public on purpose - the harness
-/// IS the dev-facing surface of the trait (ADR-0026: laws are the API).
+/// call these to register their laws. Public on purpose, behind the
+/// `laws` feature: the harness IS the dev-facing surface of the trait
+/// (ADR-0026: laws are the API), and the feature keeps proptest out of
+/// the dependency graph when no instance tests are in play.
+#[cfg(feature = "laws")]
 pub mod laws;
 
 /// A morphism from `A` to `B` that is injective by construction.
