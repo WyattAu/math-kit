@@ -1,0 +1,32 @@
+[package]
+name = "math-cat"
+description = "Law-checked category theory and algebra: categories, morphisms, injective witnesses (by construction), the algebraic hierarchy"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[features]
+# The law harnesses (ADR-0026 property-test tier): instance tests enable
+# this feature to register their laws.
+laws = ["dep:proptest"]
+
+[dependencies]
+proptest = { workspace = true, optional = true }
+
+[dev-dependencies]
+iai-callgrind.workspace = true
+
+[[test]]
+name = "instances"
+required-features = ["laws"]
+
+[lints]
+workspace = true
+
+[package.metadata.layers]
+tier = "L0" # zero estate deps: leaf position, per ADR-0026
+
+[package.metadata.notes]
+hot-path = "no panics, no allocation on the combinators, no syscalls, no_std"
