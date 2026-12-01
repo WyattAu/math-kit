@@ -4,7 +4,7 @@
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
 use math_graph::laws;
-use math_graph::{CsrGraph, GraphError};
+use math_graph::CsrGraph;
 
 #[test]
 fn law_reachability_algebra() {
