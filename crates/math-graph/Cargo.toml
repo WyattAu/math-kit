@@ -1,0 +1,30 @@
+[package]
+name = "math-graph"
+description = "Typed graph theory on CSR: construction-validated invariants, reachability algebra with law harnesses, Warshall oracle"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[features]
+laws = ["dep:proptest"]
+
+[dependencies]
+proptest = { workspace = true, optional = true }
+
+[dev-dependencies]
+iai-callgrind.workspace = true
+
+[[test]]
+name = "props"
+required-features = ["laws"]
+
+[lints]
+workspace = true
+
+[package.metadata.layers]
+tier = "L0" # zero estate deps: leaf position, per ADR-0026
+
+[package.metadata.notes]
+hot-path = "no panics, no syscalls, no_std; allocation only in constructors and returned vectors"

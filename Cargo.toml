@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/math-cat"]
+members = ["crates/math-cat", "crates/math-graph"]
 exclude = ["fuzz", "spikes"]
 
 [workspace.package]
