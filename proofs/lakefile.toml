@@ -1,0 +1,17 @@
+name = "math-kit-proofs"
+version = "0.1.0"
+description = "Formal proofs for the math-kit algebra: semigroup/monoid/group fold laws, relation-composition category laws, and reachability (reflexive-transitive closure) algebra. Zero-sorry, core-only (Init/Std), import-free modules."
+keywords = ["formal-verification", "algebra", "category-theory", "graph-theory"]
+license = "Apache-2.0"
+defaultTargets = ["MathKitProofs"]
+
+[[lean_lib]]
+name = "MathKitProofs"
+srcDir = "src"
+roots = [
+  "MathKitProofs.semigroup",
+  "MathKitProofs.monoid",
+  "MathKitProofs.group",
+  "MathKitProofs.category",
+  "MathKitProofs.reachability",
+]

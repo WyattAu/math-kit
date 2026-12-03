@@ -1,0 +1,61 @@
+# Proof gate: lake build over proofs/ (Lean 4 core-only) on every push.
+# Exists because the Rust-only CI cannot see proof drift — the estate
+# learned this when an ungated proof module diverged for its whole life
+# (LEAN-PKG LP-6's TestFold incident).
+# Pattern: OmniLean-template proofs.yml (lean-action + sorry hygiene).
+name: Proofs
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "proofs/**"
+      - ".github/workflows/proofs.yml"
+  pull_request:
+    paths:
+      - "proofs/**"
+      - ".github/workflows/proofs.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@f061402b660e0c34644504b324e830f2991d4865  # v1
+        with:
+          lake-package-directory: proofs
+          build: true
+          test: false
+          lint: false
+          use-github-cache: true
+      # LP-3 zero-sorry gate: an incomplete proof must fail the job, not
+      # merely warn. Both the source grep and the canonical build-log
+      # grep (`declaration uses 'sorry'`).
+      - name: proof completeness (no sorry anywhere, LP-3)
+        run: |
+          cd proofs
+          if grep -rn '\bsorry\b' src/; then
+            echo '::error::incomplete proof: sorry found'
+            exit 1
+          fi
+          lake build 2>&1 | tee build.log
+          ! grep -q "declaration uses" build.log
+      # LP-4 axiom inventory: nothing beyond Lean's kernel-builtin
+      # axioms ([propext, Quot.sound]); no sorryAx, no Classical.choice.
+      - name: axiom inventory (kernel axioms only, LP-4)
+        run: |
+          cd proofs
+          LEAN_PATH=.lake/build/lib/lean lean scripts/axioms.lean | tee axioms.log
+          if grep -E 'sorryAx|Classical\.choice' axioms.log; then
+            echo '::error::axiom inventory violated'
+            exit 1
+          fi
