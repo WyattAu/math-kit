@@ -39,6 +39,11 @@ use alloc::vec::Vec;
 #[cfg(feature = "laws")]
 pub mod laws;
 
+/// Kani model-checking harnesses (A3 tier): exhaustive coverage of
+/// the concrete instances; results in REQUIREMENTS.md.
+#[cfg(kani)]
+mod verify;
+
 /// A morphism from `A` to `B` that is injective by construction.
 ///
 /// `construction` tier: this struct is sealed (private field); you
