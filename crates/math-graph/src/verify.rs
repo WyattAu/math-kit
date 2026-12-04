@@ -69,8 +69,8 @@ fn concrete_domain_graph<const E: usize>() -> (usize, Vec<Edge>, CsrGraph) {
         let (f, t) = PAIRS[s];
         edges.push(Edge::new(usize::from(f), usize::from(t)));
     }
-    let graph = CsrGraph::from_edges(n, &edges)
-        .expect("selector edges are in range by construction");
+    let graph =
+        CsrGraph::from_edges(n, &edges).expect("selector edges are in range by construction");
     (n, edges, graph)
 }
 
@@ -90,10 +90,7 @@ fn csr_construction_invariants_hold() {
         let row = g.neighbors(v);
         total_degree += row.len();
         for &target in row {
-            assert!(
-                target < n,
-                "every stored target must be an in-range vertex"
-            );
+            assert!(target < n, "every stored target must be an in-range vertex");
         }
     }
     assert_eq!(
@@ -166,4 +163,3 @@ fn construction_refuses_bad_edges_exactly() {
         ),
     }
 }
-

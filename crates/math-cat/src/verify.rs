@@ -27,7 +27,7 @@
 //! concrete instances here.
 #![allow(dead_code)]
 
-use crate::{Category, Group, Injective, Monoid, Semigroup, compose_inj, id_inj, pair_inj};
+use crate::{compose_inj, id_inj, pair_inj, Category, Group, Injective, Monoid, Semigroup};
 
 /// The wrapping-addition instance, mirroring the registered
 /// `AddI64` test instance: `combine` is `i64::wrapping_add`, exact
@@ -142,10 +142,7 @@ fn max_semigroup_associativity_is_exact() {
     let c = MaxI64(kani::any());
     let left = a.combine(b).combine(c);
     let right = a.combine(b.combine(c));
-    assert_eq!(
-        left, right,
-        "max must be associative on the full domain"
-    );
+    assert_eq!(left, right, "max must be associative on the full domain");
 }
 
 /// P2: group laws of the wrapping instance — identity left and
