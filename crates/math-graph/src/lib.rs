@@ -27,6 +27,11 @@ pub mod laws;
 /// deleted (kit AGENTS.md).
 pub mod oracle;
 
+/// Kani model-checking harnesses (A3 tier): exhaustive coverage of
+/// the bounded graph domain; results in REQUIREMENTS.md.
+#[cfg(kani)]
+mod verify;
+
 use alloc::vec;
 use alloc::vec::Vec;
 
