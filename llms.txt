@@ -1,0 +1,15 @@
+# math-kit
+
+> . Part of the WyattAu estate: https://wyattsnotes.wyattau.com
+
+## Crates
+
+- [math-cat](https://docs.rs/math-cat): v?, 
+- [math-graph](https://docs.rs/math-graph): v?, 
+
+## Docs
+
+- [math-kit site](https://math-kit.wyattau.com/)
+- [Source](https://github.com/WyattAu/math-kit)
+- [Wyatt's Notes hub](https://wyattsnotes.wyattau.com/)
+- [Estate tools](https://tools.wyattau.com/)
