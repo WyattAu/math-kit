@@ -1,11 +1,11 @@
 # math-kit
 
-> . Part of the WyattAu estate: https://wyattsnotes.wyattau.com
+> Law-checked category theory and algebra: categories, morphisms, injective witnesses (by construction), the algebraic hierarchy. Part of the WyattAu estate: https://wyattsnotes.wyattau.com
 
 ## Crates
 
-- [math-cat](https://docs.rs/math-cat): v?, 
-- [math-graph](https://docs.rs/math-graph): v?, 
+- [math-cat](https://docs.rs/math-cat): v0.1.0, Law-checked category theory and algebra: categories, morphisms, injective witnesses (by construction), the algebraic hierarchy
+- [math-graph](https://docs.rs/math-graph): v0.1.0, Typed graph theory on CSR: construction-validated invariants, reachability algebra with law harnesses, Warshall oracle
 
 ## Docs
 
