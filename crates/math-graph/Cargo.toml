@@ -15,6 +15,7 @@ proptest = { workspace = true, optional = true }
 
 [dev-dependencies]
 iai-callgrind.workspace = true
+alloc-kit.workspace = true
 
 [[test]]
 name = "props"

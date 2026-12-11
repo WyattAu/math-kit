@@ -1,0 +1,7 @@
+# Allocation budgets for math-graph CSR hot paths (measurement standard
+# MS-4, audit 2026-12-09 wave 2). Format: name max_allocs=<n> max_live_bytes=<n>.
+# Measured on 2026-12-11 on a 64-vertex / 256-edge graph: from_edges does
+# 3 allocations (offsets, targets, cursor clone) and retains 2568 bytes
+# (offsets 520 + targets 2048); the lookup window allocates nothing.
+csr-build max_allocs=3 max_live_bytes=2568
+csr-lookup max_allocs=0 max_live_bytes=0
