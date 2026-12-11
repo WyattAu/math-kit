@@ -81,3 +81,13 @@ Claimed in `proofs/` (math-kit-proofs v0.1.0): reachability algebra
 (reflexivity/transitivity of the closure). The kani tier pins the
 concrete construction machinery exhaustively; the two tiers are
 complementary, not redundant.
+
+## Measurement tier
+
+| Crate | Tier | Why | MS items N/A |
+|---|---|---|---|
+| math-graph | T2 | CSR graph storage and reachability; storage math | MS-6 (no service or deployment to attach percentile budgets to), MS-7 (not distributed as a binary), MS-12 (no telemetry or sampling estimators) |
+
+All items not listed N/A apply at the T2 column of the measurement
+standard (MS-1 is this declaration; gating where the column marks G,
+advisory where it marks A).
