@@ -25,5 +25,5 @@ indexing_slicing = "deny"
 
 [workspace.dependencies]
 proptest = "1.4"
-iai-callgrind = "0.14"
+iai-callgrind = "0.16"
 alloc-kit = "=0.1.0"

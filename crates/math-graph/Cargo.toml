@@ -29,3 +29,7 @@ tier = "L0" # zero estate deps: leaf position, per ADR-0026
 
 [package.metadata.notes]
 hot-path = "no panics, no syscalls, no_std; allocation only in constructors and returned vectors"
+
+[[bench]]
+name = "iai"
+harness = false
