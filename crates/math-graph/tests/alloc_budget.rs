@@ -6,7 +6,11 @@
 //! (`from_edges`, the counting sort's working buffers) and lookup
 //! (`neighbors`/`out_degree`, which slice the CSR directly and must
 //! never allocate).
+//!
+//! Native-only: reads tests/alloc.budget from disk, and the plain
+//! wasmtime runner preopens no directories.
 
+#![cfg(not(target_family = "wasm"))]
 #![forbid(unsafe_code)]
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 

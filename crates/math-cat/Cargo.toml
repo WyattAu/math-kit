@@ -16,6 +16,10 @@ laws = ["dep:proptest"]
 proptest = { workspace = true, optional = true }
 
 [dev-dependencies]
+
+# Native-only dev tool: iai-callgrind's valgrind harness does not build
+# for wasm targets.
+[target.'cfg(not(target_family = "wasm"))'.dev-dependencies]
 iai-callgrind.workspace = true
 
 [[test]]
